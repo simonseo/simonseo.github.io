@@ -14,6 +14,21 @@ pages:
     description: "Physics-first music theory wiki"
     group: "project"
 
+  - name: "hover-scrub-preview"
+    url: "https://simonseo.github.io/hover-scrub-preview/"
+    description: "Hover scrub video preview"
+    group: "project"
+
+  - name: "king-county-svg-map"
+    url: "https://simonseo.github.io/king-county-svg-map/"
+    description: "Interactive SVG map of King County and Seattle neighborhoods"
+    group: "project"
+
+  - name: "open-pipe-diagrams"
+    url: "https://simonseo.github.io/open-pipe-diagrams/"
+    description: "Physics of open-pipe woodwind holes explainer"
+    group: "project"
+
   - name: "diep-w-port"
     url: "https://simonseo.github.io/diep-w-port/"
     description: "Estimate the weight of the DIEP flap in breast reconstruction"
