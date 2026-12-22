@@ -319,9 +319,21 @@
   /* ------------------------------------------------------------------------
      8. Search Box (In-Page Sections + Real Wikipedia Search)
      ------------------------------------------------------------------------ */
+  const headerEl = document.querySelector(".vector-header");
+  const mobileSearchBtn = document.getElementById("mobile-search-btn");
   const searchForm = document.getElementById("search-form");
   const searchInput = document.getElementById("search-input");
   const suggestionsBox = document.getElementById("search-suggestions");
+
+  mobileSearchBtn?.addEventListener("click", () => {
+    const isOpen = headerEl.classList.toggle("search-open");
+    mobileSearchBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      searchInput.focus();
+    } else {
+      suggestionsBox.hidden = true;
+    }
+  });
 
   const localIndex = [
     { title: "Woogie Jung", sub: "Current article", href: "#top", local: true },
