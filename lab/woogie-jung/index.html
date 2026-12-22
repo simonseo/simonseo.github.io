@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-text-size="standard" data-width="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woogie Jung - Wukipedia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+
+  <!-- Top Vector 2022 Header -->
+  <header class="vector-header" role="banner">
+    <div class="vector-header-start">
+      <button type="button" class="vector-icon-btn" id="main-menu-btn" aria-label="Main menu" aria-expanded="false" aria-controls="main-menu-dropdown" title="Main menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill="currentColor" d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+        </svg>
+      </button>
+
+      <a href="#top" class="mw-logo" aria-label="Wukipedia — The Actor Portfolio">
+        <span class="mw-logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 50 50" width="42" height="42">
+            <defs>
+              <radialGradient id="stageSealGrad" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#e3e6ea"/>
+                <stop offset="100%" stop-color="#a8afb7"/>
+              </radialGradient>
+            </defs>
+            <circle cx="25" cy="25" r="22" fill="url(#stageSealGrad)" stroke="#54595d" stroke-width="1.2"/>
+            <circle cx="25" cy="25" r="18.5" fill="none" stroke="#72777d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
+            <path d="M12 16 Q18.5 13 25 16 Q31.5 13 38 16" fill="none" stroke="#54595d" stroke-width="1"/>
+            <text x="25" y="31" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#202122" font-weight="400">W</text>
+            <path d="M16 36 Q25 40 34 36" fill="none" stroke="#54595d" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="mw-logo-container">
+          <span class="mw-logo-wordmark">WUKIPEDIA</span>
+          <span class="mw-logo-tagline">The Actor Portfolio</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="vector-header-end">
+      <form class="vector-search-box" id="search-form" role="search" autocomplete="off">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M12.2 13.6a7 7 0 111.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM3 8a5 5 0 1010 0A5 5 0 003 8z"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="Search Wukipedia"
+            aria-label="Search Wukipedia"
+          />
+          <div class="search-suggestions" id="search-suggestions" hidden></div>
+        </div>
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+
+      <nav class="vector-user-links" aria-label="Personal tools">
+        <a href="https://donate.wikimedia.org/" target="_blank" rel="noopener noreferrer">Donate</a>
+        <a href="https://en.wikipedia.org/w/index.php?title=Special:CreateAccount" target="_blank" rel="noopener noreferrer">Create account</a>
+        <a href="https://en.wikipedia.org/w/index.php?title=Special:UserLogin" target="_blank" rel="noopener noreferrer">Log in</a>
+      </nav>
+    </div>
+
+    <!-- Main Menu Dropdown -->
+    <div id="main-menu-dropdown" class="vector-dropdown-menu" hidden>
+      <div class="dropdown-header">
+        <span>Main menu</span>
+      </div>
+      <div class="dropdown-section">
+        <a href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">Main page</a>
+        <a href="https://en.wikipedia.org/wiki/Wikipedia:Contents" target="_blank" rel="noopener noreferrer">Contents</a>
+        <a href="https://en.wikipedia.org/wiki/Portal:Current_events" target="_blank" rel="noopener noreferrer">Current events</a>
+        <a href="https://en.wikipedia.org/wiki/Special:Random" target="_blank" rel="noopener noreferrer">Random article</a>
+        <a href="https://en.wikipedia.org/wiki/Wikipedia:About" target="_blank" rel="noopener noreferrer">About Wikipedia</a>
+        <a href="https://en.wikipedia.org/wiki/Wikipedia:Contact_us" target="_blank" rel="noopener noreferrer">Contact us</a>
+      </div>
+      <div class="dropdown-section-title">Contribute</div>
+      <div class="dropdown-section">
+        <a href="https://en.wikipedia.org/wiki/Help:Contents" target="_blank" rel="noopener noreferrer">Help</a>
+        <a href="https://en.wikipedia.org/wiki/Help:Introduction" target="_blank" rel="noopener noreferrer">Learn to edit</a>
+        <a href="https://en.wikipedia.org/wiki/Wikipedia:Community_portal" target="_blank" rel="noopener noreferrer">Community portal</a>
+        <a href="https://en.wikipedia.org/wiki/Special:RecentChanges" target="_blank" rel="noopener noreferrer">Recent changes</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Three-Column Vector 2022 Page Container -->
+  <div class="mw-page-container" id="top">
+    <div class="mw-page-container-inner">
+
+      <!-- Left Sidebar: Sticky Table of Contents -->
+      <aside class="vector-column-start" id="toc-sidebar" aria-label="Contents">
+        <nav class="vector-toc" aria-labelledby="toc-heading">
+          <div class="vector-pinnable-header">
+            <h2 id="toc-heading" class="vector-pinnable-header-label">Contents</h2>
+            <button type="button" class="vector-pinnable-btn" id="toc-hide-btn">hide</button>
+          </div>
+          <ul class="vector-toc-list" id="toc-list">
+            <li class="vector-toc-item vector-toc-level-1 active">
+              <a href="#top" class="vector-toc-link" data-section="top"><strong>(Top)</strong></a>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#Early_life_and_education" class="vector-toc-link" data-section="Early_life_and_education">Early life and education</a>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#Career" class="vector-toc-link" data-section="Career">Career</a>
+              <ul class="vector-toc-list">
+                <li class="vector-toc-item vector-toc-level-2">
+                  <a href="#Stage_acting" class="vector-toc-link" data-section="Stage_acting">Stage acting</a>
+                </li>
+                <li class="vector-toc-item vector-toc-level-2">
+                  <a href="#Film_and_voice" class="vector-toc-link" data-section="Film_and_voice">Film and voice</a>
+                </li>
+                <li class="vector-toc-item vector-toc-level-2">
+                  <a href="#Directing_and_dramaturgy" class="vector-toc-link" data-section="Directing_and_dramaturgy">Directing and dramaturgy</a>
+                </li>
+              </ul>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#Credits" class="vector-toc-link" data-section="Credits">Credits</a>
+              <ul class="vector-toc-list">
+                <li class="vector-toc-item vector-toc-level-2">
+                  <a href="#Stage" class="vector-toc-link" data-section="Stage">Stage</a>
+                </li>
+                <li class="vector-toc-item vector-toc-level-2">
+                  <a href="#Film_and_voice_credits" class="vector-toc-link" data-section="Film_and_voice_credits">Film and voice</a>
+                </li>
+              </ul>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#Reception" class="vector-toc-link" data-section="Reception">Reception</a>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#References" class="vector-toc-link" data-section="References">References</a>
+            </li>
+            <li class="vector-toc-item vector-toc-level-1">
+              <a href="#External_links" class="vector-toc-link" data-section="External_links">External links</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Center Main Content -->
+      <main id="content" class="mw-body" role="main">
+        <!-- Title Header -->
+        <header class="mw-body-header">
+          <div class="first-heading-row">
+            <button type="button" class="vector-icon-btn toc-restore-btn" id="toc-restore-btn" hidden title="Show table of contents" aria-label="Show table of contents">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill="currentColor" d="M3 4h14v2H3zm0 5h14v2H3zm0 5h10v2H3z"/>
+              </svg>
+            </button>
+            <h1 id="firstHeading" class="firstHeading">
+              <span class="mw-page-title-main">Woogie Jung</span>
+            </h1>
+          </div>
+
+          <div class="vector-lang-btn-wrap">
+            <button type="button" class="vector-lang-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-dropdown">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill="currentColor" d="M10 2a8 8 0 100 16 8 8 0 000-16zm5.93 7h-2.54a12.3 12.3 0 00-1.15-4.35A6.02 6.02 0 0115.93 9zM10 4.08c.83 1.15 1.48 2.88 1.66 4.92H8.34c.18-2.04.83-3.77 1.66-4.92zM4.07 11h2.54c.14 1.62.55 3.12 1.15 4.35A6.02 6.02 0 014.07 11zm2.54-2H4.07a6.02 6.02 0 013.69-4.35A12.3 12.3 0 006.61 9zM10 15.92c-.83-1.15-1.48-2.88-1.66-4.92h3.32c-.18 2.04-.83 3.77-1.66 4.92zM12.24 15.35c.6-1.23 1.01-2.73 1.15-4.35h2.54a6.02 6.02 0 01-3.69 4.35z"/>
+              </svg>
+              <span>Add languages</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path fill="currentColor" d="M2.5 4.5L6 8l3.5-3.5z"/>
+              </svg>
+            </button>
+            <div id="lang-dropdown" class="vector-dropdown-menu lang-dropdown" hidden>
+              <div class="dropdown-note">
+                This article is currently available in English only. Korean name: <strong>정용욱</strong>.
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Namespace & View Toolbar -->
+        <div class="vector-page-toolbar">
+          <div class="vector-page-toolbar-left" role="tablist" aria-label="Namespaces">
+            <button type="button" class="vector-tab active" data-view="article" role="tab" aria-selected="true">Article</button>
+            <button type="button" class="vector-tab" data-view="talk" role="tab" aria-selected="false">Talk</button>
+          </div>
+          <div class="vector-page-toolbar-right">
+            <div class="vector-views-tabs" role="tablist" aria-label="Views">
+              <button type="button" class="vector-tab active" data-view="article" role="tab" aria-selected="true">Read</button>
+              <button type="button" class="vector-tab" data-view="source" role="tab" aria-selected="false">View source</button>
+              <button type="button" class="vector-tab" data-view="history" role="tab" aria-selected="false">View history</button>
+            </div>
+            <button type="button" class="vector-tools-btn" id="appearance-restore-btn" hidden>Appearance</button>
+          </div>
+        </div>
+
+        <div id="siteSub" class="siteSub">From Wukipedia, the actor portfolio</div>
+
+        <!-- ==================== ARTICLE VIEW ==================== -->
+        <div id="bodyContent" class="mw-body-content" data-panel="article">
+
+          <!-- Right-Floated Infobox -->
+          <table class="infobox biography vcard" aria-label="Biographical summary">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  <div class="fn">Woogie Jung</div>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-image">
+                  <a href="https://app.spotlight.com/7899-8942-9186" target="_blank" rel="noopener noreferrer" title="Woogie Jung on Spotlight">
+                    <img src="assets/woogie-jung.jpg" alt="Portrait of actor Woogie Jung" width="220" height="330" />
+                  </a>
+                  <div class="infobox-caption">Jung in a promotional portrait (VRC Studios)</div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Birth name</th>
+                <td class="infobox-data">Youngwuk Jung (<span lang="ko">정용욱</span>)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Other names</th>
+                <td class="infobox-data">
+                  <ul class="plainlist">
+                    <li>Young Wuk Jung</li>
+                    <li>YoungWook Jung</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Origin</th>
+                <td class="infobox-data"><a href="https://en.wikipedia.org/wiki/South_Korea" target="_blank" rel="noopener noreferrer">South Korea</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Residence</th>
+                <td class="infobox-data"><a href="https://en.wikipedia.org/wiki/London" target="_blank" rel="noopener noreferrer">London</a>, <a href="https://en.wikipedia.org/wiki/United_Kingdom" target="_blank" rel="noopener noreferrer">United Kingdom</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Alma mater</th>
+                <td class="infobox-data">
+                  <ul class="plainlist">
+                    <li><a href="https://en.wikipedia.org/wiki/Williams_College" target="_blank" rel="noopener noreferrer">Williams College</a> (BA)</li>
+                    <li><a href="https://en.wikipedia.org/wiki/East_15_Acting_School" target="_blank" rel="noopener noreferrer">East 15 Acting School</a>, <a href="https://en.wikipedia.org/wiki/University_of_Essex" target="_blank" rel="noopener noreferrer">University of Essex</a> (MFA)<sup class="reference" id="cite_ref-essex-1"><a href="#cite_note-essex">[12]</a></sup></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Occupations</th>
+                <td class="infobox-data role">
+                  <ul class="plainlist">
+                    <li>Actor</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Theatre_director" target="_blank" rel="noopener noreferrer">Theatre director</a></li>
+                    <li><a href="https://en.wikipedia.org/wiki/Dramaturge" target="_blank" rel="noopener noreferrer">Dramaturg</a></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Languages</th>
+                <td class="infobox-data">
+                  <a href="https://en.wikipedia.org/wiki/English_language" target="_blank" rel="noopener noreferrer">English</a>, <a href="https://en.wikipedia.org/wiki/Korean_language" target="_blank" rel="noopener noreferrer">Korean</a>, <a href="https://en.wikipedia.org/wiki/Japanese_language" target="_blank" rel="noopener noreferrer">Japanese</a>, <a href="https://en.wikipedia.org/wiki/Chinese_language" target="_blank" rel="noopener noreferrer">Chinese</a><sup class="reference" id="cite_ref-tarquin-1"><a href="#cite_note-tarquin">[1]</a></sup>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Agent</th>
+                <td class="infobox-data">Advocate Agency<sup class="reference" id="cite_ref-spotlight-1"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <th scope="row" class="infobox-label">Notable work</th>
+                <td class="infobox-data">
+                  <i><a href="https://en.wikipedia.org/wiki/The_Complete_Works_of_William_Shakespeare_(Abridged)" target="_blank" rel="noopener noreferrer">The Complete Works of William Shakespeare (Abridged)</a></i> (2026 UK tour)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Lead Section -->
+          <p>
+            <b>Woogie Jung</b> (born <b>Youngwuk Jung</b>; <a href="https://en.wikipedia.org/wiki/Korean_language" target="_blank" rel="noopener noreferrer">Korean</a>: <span lang="ko">정용욱</span>) is a <a href="https://en.wikipedia.org/wiki/South_Korea" target="_blank" rel="noopener noreferrer">South Korean</a>-born, <a href="https://en.wikipedia.org/wiki/London" target="_blank" rel="noopener noreferrer">London</a>-based actor, <a href="https://en.wikipedia.org/wiki/Theatre_director" target="_blank" rel="noopener noreferrer">theatre director</a>, and <a href="https://en.wikipedia.org/wiki/Dramaturge" target="_blank" rel="noopener noreferrer">dramaturg</a>.<sup class="reference" id="cite_ref-hutch-1"><a href="#cite_note-hutch">[2]</a></sup><sup class="reference" id="cite_ref-voila-1"><a href="#cite_note-voila">[3]</a></sup><sup class="reference" id="cite_ref-rhombus-1"><a href="#cite_note-rhombus">[15]</a></sup> Working primarily in British stage and fringe theatre, he is best known for starring in the <a href="https://en.wikipedia.org/wiki/Reduced_Shakespeare_Company" target="_blank" rel="noopener noreferrer">Reduced Shakespeare Company</a>'s 2026 national UK tour of <i><a href="https://en.wikipedia.org/wiki/The_Complete_Works_of_William_Shakespeare_(Abridged)" target="_blank" rel="noopener noreferrer">The Complete Works of William Shakespeare (Abridged)</a></i>, co-produced by <a href="https://en.wikipedia.org/wiki/The_Theatre,_Chipping_Norton" target="_blank" rel="noopener noreferrer">The Theatre, Chipping Norton</a> and <a href="https://en.wikipedia.org/wiki/Selladoor_Worldwide" target="_blank" rel="noopener noreferrer">Selladoor Worldwide</a>.<sup class="reference" id="cite_ref-bww-1"><a href="#cite_note-bww">[4]</a></sup><sup class="reference" id="cite_ref-cn-1"><a href="#cite_note-cn">[5]</a></sup>
+          </p>
+
+          <p>
+            Jung has also performed in <a href="https://en.wikipedia.org/wiki/Musical_theatre" target="_blank" rel="noopener noreferrer">musical theatre</a> at the <a href="https://en.wikipedia.org/wiki/Camden_Fringe" target="_blank" rel="noopener noreferrer">Camden Fringe</a>, <a href="https://en.wikipedia.org/wiki/Immersive_theater" target="_blank" rel="noopener noreferrer">immersive theatre</a>, film, and voice-over, and has collaborated as a dramaturg on multilingual <a href="https://en.wikipedia.org/wiki/Devised_theatre" target="_blank" rel="noopener noreferrer">devised</a> <a href="https://en.wikipedia.org/wiki/Physical_theatre" target="_blank" rel="noopener noreferrer">physical theatre</a> works in London.<sup class="reference" id="cite_ref-tat-1"><a href="#cite_note-tat">[6]</a></sup><sup class="reference" id="cite_ref-voila-2"><a href="#cite_note-voila">[3]</a></sup><sup class="reference" id="cite_ref-spotlight-2"><a href="#cite_note-spotlight">[14]</a></sup> A high <a href="https://en.wikipedia.org/wiki/Baritone" target="_blank" rel="noopener noreferrer">baritone</a> (B2–B4) trained in classical singing, he works in <a href="https://en.wikipedia.org/wiki/English_language" target="_blank" rel="noopener noreferrer">English</a>, <a href="https://en.wikipedia.org/wiki/Korean_language" target="_blank" rel="noopener noreferrer">Korean</a>, <a href="https://en.wikipedia.org/wiki/Japanese_language" target="_blank" rel="noopener noreferrer">Japanese</a>, and <a href="https://en.wikipedia.org/wiki/Chinese_language" target="_blank" rel="noopener noreferrer">Chinese</a>.<sup class="reference" id="cite_ref-tarquin-3"><a href="#cite_note-tarquin">[1]</a></sup><sup class="reference" id="cite_ref-spotlight-3"><a href="#cite_note-spotlight">[14]</a></sup>
+          </p>
+
+          <!-- Section 1: Early life and education -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="Early_life_and_education">Early life and education</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <p>
+            Jung attended <a href="https://en.wikipedia.org/wiki/CheongShim_International_Academy" target="_blank" rel="noopener noreferrer">CheongShim International Middle School and High School</a> (CheongShim International Academy) in <a href="https://en.wikipedia.org/wiki/Gapyeong_County" target="_blank" rel="noopener noreferrer">Gapyeong County</a>, South Korea. During high school, he was an active member of the school's musical theatre club, later serving as its head and performing in student stage productions and musical galas.
+          </p>
+
+          <p>
+            In 2013, while a high school student at CheongShim International Academy, Jung participated in <a href="https://en.wikipedia.org/wiki/Openowledge" target="_blank" rel="noopener noreferrer">Openowledge</a> (<span lang="ko">오픈놀리지</span>), a student-run non-profit online knowledge-sharing platform launched by eight CheongShim students to translate <a href="https://en.wikipedia.org/wiki/Khan_Academy" target="_blank" rel="noopener noreferrer">Khan Academy</a> and MIT+K12 educational videos into Korean and publish original student-recorded lectures.<sup class="reference" id="cite_ref-openowledge-1"><a href="#cite_note-openowledge">[10]</a></sup><sup class="reference" id="cite_ref-newswire-1"><a href="#cite_note-newswire">[11]</a></sup> Alongside founder Jin-Woo Yu, Jung co-authored the platform's introductory overview.<sup class="reference" id="cite_ref-openowledge-2"><a href="#cite_note-openowledge">[10]</a></sup>
+          </p>
+
+          <p>
+            Jung went on to attend <a href="https://en.wikipedia.org/wiki/Williams_College" target="_blank" rel="noopener noreferrer">Williams College</a> in <a href="https://en.wikipedia.org/wiki/Williamstown,_Massachusetts" target="_blank" rel="noopener noreferrer">Williamstown, Massachusetts</a>, where he participated in student theatre at the '62 Center for Theatre and Dance (including the 2016 Summer Theatre Lab company) and with student theatre group Cap and Bells, playing Rapunzel's Prince in <i><a href="https://en.wikipedia.org/wiki/Into_the_Woods" target="_blank" rel="noopener noreferrer">Into the Woods</a></i> (2017), Melchior Gabor in <i><a href="https://en.wikipedia.org/wiki/Spring_Awakening_(musical)" target="_blank" rel="noopener noreferrer">Spring Awakening</a></i> (2019), and Fredrik Egerman in <i><a href="https://en.wikipedia.org/wiki/A_Little_Night_Music" target="_blank" rel="noopener noreferrer">A Little Night Music</a></i> (2020).<sup class="reference" id="cite_ref-spotlight-4"><a href="#cite_note-spotlight">[14]</a></sup> During his undergraduate studies, he took a leave to complete his <a href="https://en.wikipedia.org/wiki/Conscription_in_South_Korea" target="_blank" rel="noopener noreferrer">mandatory South Korean military service</a> as a public service worker (<span lang="ko">공익근무요원</span> / social service agent), returning to Williams to graduate with the Class of 2021.<sup class="reference" id="cite_ref-williams-1"><a href="#cite_note-williams">[13]</a></sup> Upon graduation, he received the Louise J. Ober Theatre Award in Creativity.<sup class="reference" id="cite_ref-williams-2"><a href="#cite_note-williams">[13]</a></sup> He subsequently trained in the United Kingdom from 2022 to 2024 at <a href="https://en.wikipedia.org/wiki/East_15_Acting_School" target="_blank" rel="noopener noreferrer">East 15 Acting School</a>, <a href="https://en.wikipedia.org/wiki/University_of_Essex" target="_blank" rel="noopener noreferrer">University of Essex</a>, graduating with a <a href="https://en.wikipedia.org/wiki/Master_of_Fine_Arts" target="_blank" rel="noopener noreferrer">Master of Fine Arts</a> (MFA) in Acting (International).<sup class="reference" id="cite_ref-essex-2"><a href="#cite_note-essex">[12]</a></sup><sup class="reference" id="cite_ref-spotlight-5"><a href="#cite_note-spotlight">[14]</a></sup> During his drama school training, his stage roles included <a href="https://en.wikipedia.org/wiki/Lady_Macbeth" target="_blank" rel="noopener noreferrer">Lady Macbeth</a> in <i><a href="https://en.wikipedia.org/wiki/Macbeth" target="_blank" rel="noopener noreferrer">Macbeth</a></i> with <a href="https://en.wikipedia.org/wiki/Shakespeare%27s_Globe" target="_blank" rel="noopener noreferrer">Shakespeare's Globe</a> Higher Education (2023), as well as productions at <a href="https://en.wikipedia.org/wiki/Bridewell_Theatre" target="_blank" rel="noopener noreferrer">Bridewell Theatre</a> and <a href="https://en.wikipedia.org/wiki/Hoxton_Hall" target="_blank" rel="noopener noreferrer">Hoxton Hall</a> (2024).<sup class="reference" id="cite_ref-spotlight-6"><a href="#cite_note-spotlight">[14]</a></sup>
+          </p>
+
+          <!-- Section 2: Career -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="Career">Career</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <div class="mw-heading mw-heading3">
+            <h3 id="Stage_acting">Stage acting</h3>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <p>
+            In August 2025, Jung played Mr. Liu as part of the eight-member acting ensemble in <i>Caged Sisters Musical</i> at the <a href="https://en.wikipedia.org/wiki/Camden_Fringe" target="_blank" rel="noopener noreferrer">Camden Fringe</a> in London.<sup class="reference" id="cite_ref-tat-2"><a href="#cite_note-tat">[6]</a></sup><sup class="reference" id="cite_ref-spotlight-7"><a href="#cite_note-spotlight">[14]</a></sup> Presented by the theatrical group East Meet's West and adapted and directed by Sheldon Long, the one-hour musical drew on <a href="https://en.wikipedia.org/wiki/Cao_Xueqin" target="_blank" rel="noopener noreferrer">Cao Xueqin</a>'s classical Chinese novel <i><a href="https://en.wikipedia.org/wiki/Dream_of_the_Red_Chamber" target="_blank" rel="noopener noreferrer">Dream of the Red Chamber</a></i> (<i>Hónglóu Mèng</i>), focusing on the You sisters and their experiences in the "Red Mansion".<sup class="reference" id="cite_ref-tat-3"><a href="#cite_note-tat">[6]</a></sup> Jung performed alongside Yiting Jiang, Yiqian Shao, Michelle Yim, Matt Tam, Lois Lau, and Sok-Ho Trinh.<sup class="reference" id="cite_ref-tat-4"><a href="#cite_note-tat">[6]</a></sup> That same year, he also appeared as Alan Cross in Secret City's <a href="https://en.wikipedia.org/wiki/Immersive_theater" target="_blank" rel="noopener noreferrer">immersive theatre</a> production <i>The Perfect Bite: A Dinner Experience Inspired by <a href="https://en.wikipedia.org/wiki/Glass_Onion:_A_Knives_Out_Mystery" target="_blank" rel="noopener noreferrer">Glass Onion: A Knives Out Mystery</a></i>.<sup class="reference" id="cite_ref-spotlight-8"><a href="#cite_note-spotlight">[14]</a></sup>
+          </p>
+
+          <p>
+            In November 2025, Jung was announced as one of the three principal cast members—alongside Efé Agwele and Tom Pavey, with Kiran Raywilliams as understudy—for a newly updated 2026 UK national tour of the <a href="https://en.wikipedia.org/wiki/Reduced_Shakespeare_Company" target="_blank" rel="noopener noreferrer">Reduced Shakespeare Company</a>'s comedy <i><a href="https://en.wikipedia.org/wiki/The_Complete_Works_of_William_Shakespeare_(Abridged)" target="_blank" rel="noopener noreferrer">The Complete Works of William Shakespeare (Abridged)</a></i>.<sup class="reference" id="cite_ref-bww-2"><a href="#cite_note-bww">[4]</a></sup> Written by <a href="https://en.wikipedia.org/wiki/Adam_Long_(American_actor)" target="_blank" rel="noopener noreferrer">Adam Long</a>, Daniel Singer, and Jess Winfield and directed by Long, the production was co-produced by <a href="https://en.wikipedia.org/wiki/The_Theatre,_Chipping_Norton" target="_blank" rel="noopener noreferrer">The Theatre, Chipping Norton</a> and <a href="https://en.wikipedia.org/wiki/Selladoor_Worldwide" target="_blank" rel="noopener noreferrer">Selladoor Worldwide</a>, with set and costume design by Liz Cooke, lighting design by Alexandra Stafford, sound design by Matt Eaton, and movement direction by Amy Lawrence.<sup class="reference" id="cite_ref-bww-3"><a href="#cite_note-bww">[4]</a></sup><sup class="reference" id="cite_ref-cn-2"><a href="#cite_note-cn">[5]</a></sup>
+          </p>
+
+          <p>
+            The production marked Jung's professional UK national touring debut.<sup class="reference" id="cite_ref-hutch-2"><a href="#cite_note-hutch">[2]</a></sup> Opening at The Theatre, Chipping Norton in February 2026, the tour ran through 11 July 2026 across more than 30 British venues, including <a href="https://en.wikipedia.org/wiki/Bristol_Old_Vic" target="_blank" rel="noopener noreferrer">Bristol Old Vic</a>, <a href="https://en.wikipedia.org/wiki/Theatre_by_the_Lake" target="_blank" rel="noopener noreferrer">Theatre by the Lake</a> in <a href="https://en.wikipedia.org/wiki/Keswick,_Cumbria" target="_blank" rel="noopener noreferrer">Keswick</a>, and <a href="https://en.wikipedia.org/wiki/York_Theatre_Royal" target="_blank" rel="noopener noreferrer">York Theatre Royal</a>.<sup class="reference" id="cite_ref-guardian-1"><a href="#cite_note-guardian">[7]</a></sup><sup class="reference" id="cite_ref-nar-1"><a href="#cite_note-nar">[8]</a></sup><sup class="reference" id="cite_ref-hutch-3"><a href="#cite_note-hutch">[2]</a></sup> Performing under their own names while rapidly switching between characters across all 37 of <a href="https://en.wikipedia.org/wiki/William_Shakespeare" target="_blank" rel="noopener noreferrer">William Shakespeare</a>'s plays—including a cookery-tutorial staging of <i><a href="https://en.wikipedia.org/wiki/Titus_Andronicus" target="_blank" rel="noopener noreferrer">Titus Andronicus</a></i> and a backwards rendition of <i><a href="https://en.wikipedia.org/wiki/Hamlet" target="_blank" rel="noopener noreferrer">Hamlet</a></i>—Jung played the troupe's conciliatory host and performed a solo pre-interval operatic <a href="https://en.wikipedia.org/wiki/Aria" target="_blank" rel="noopener noreferrer">aria</a> when his co-stars abandoned the stage.<sup class="reference" id="cite_ref-muddy-1"><a href="#cite_note-muddy">[9]</a></sup><sup class="reference" id="cite_ref-nar-2"><a href="#cite_note-nar">[8]</a></sup>
+          </p>
+
+          <div class="mw-heading mw-heading3">
+            <h3 id="Film_and_voice">Film and voice</h3>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <p>
+            On screen, Jung appeared as a conference guest in the <a href="https://en.wikipedia.org/wiki/Amazon_MGM_Studios" target="_blank" rel="noopener noreferrer">Amazon MGM Studios</a> feature film <i><a href="https://en.wikipedia.org/wiki/Artificial_(film)" target="_blank" rel="noopener noreferrer">Artificial</a></i> (2025), directed by <a href="https://en.wikipedia.org/wiki/Luca_Guadagnino" target="_blank" rel="noopener noreferrer">Luca Guadagnino</a>.<sup class="reference" id="cite_ref-spotlight-9"><a href="#cite_note-spotlight">[14]</a></sup> He has also worked in character voice-over, including a 2025 project for Live Business.<sup class="reference" id="cite_ref-spotlight-10"><a href="#cite_note-spotlight">[14]</a></sup>
+          </p>
+
+          <div class="mw-heading mw-heading3">
+            <h3 id="Directing_and_dramaturgy">Directing and dramaturgy</h3>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <p>
+            Beyond acting, Jung has worked as a director and <a href="https://en.wikipedia.org/wiki/Dramaturge" target="_blank" rel="noopener noreferrer">dramaturg</a> in London's independent theatre sector. In August 2026, he directed <i>Language of Joe and Cho</i>, a solo play written and performed by Dong-Hyun Lim for Theatre Dockers, staged at the <a href="https://en.wikipedia.org/wiki/Etcetera_Theatre" target="_blank" rel="noopener noreferrer">Etcetera Theatre</a> as part of the <a href="https://en.wikipedia.org/wiki/Camden_Fringe" target="_blank" rel="noopener noreferrer">Camden Fringe</a>.<sup class="reference" id="cite_ref-rhombus-2"><a href="#cite_note-rhombus">[15]</a></sup>
+          </p>
+
+          <p>
+            In November 2026, he served as dramaturg on <i>Blessed Forgetful</i>, a 60-minute multilingual <a href="https://en.wikipedia.org/wiki/Devised_theatre" target="_blank" rel="noopener noreferrer">devised</a> <a href="https://en.wikipedia.org/wiki/Physical_theatre" target="_blank" rel="noopener noreferrer">physical theatre</a> piece created by the London-based international theatre collective Peculiar Matter.<sup class="reference" id="cite_ref-voila-3"><a href="#cite_note-voila">[3]</a></sup> Directed by Sarah Hyojin Kim with sound design and composition by Daniel York Loh, the piece was staged at The Playground Theatre on 13–14 November 2026 as part of the Voila! Theatre Festival.<sup class="reference" id="cite_ref-voila-4"><a href="#cite_note-voila">[3]</a></sup> Performed in English, German, Korean, Mandarin, and Spanish, <i>Blessed Forgetful</i> followed two immigrant artists confronting grief through a fictional memory-erasing device, taking its title from a quotation by <a href="https://en.wikipedia.org/wiki/Friedrich_Nietzsche" target="_blank" rel="noopener noreferrer">Friedrich Nietzsche</a> and drawing thematic inspiration from <i><a href="https://en.wikipedia.org/wiki/Eternal_Sunshine_of_the_Spotless_Mind" target="_blank" rel="noopener noreferrer">Eternal Sunshine of the Spotless Mind</a></i> as well as the relationship between <a href="https://en.wikipedia.org/wiki/Pablo_Picasso" target="_blank" rel="noopener noreferrer">Pablo Picasso</a>, Germaine Pichot, and <a href="https://en.wikipedia.org/wiki/Carles_Casagemas" target="_blank" rel="noopener noreferrer">Carles Casagemas</a>.<sup class="reference" id="cite_ref-voila-5"><a href="#cite_note-voila">[3]</a></sup>
+          </p>
+
+          <!-- Section 3: Credits -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="Credits">Credits</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <div class="mw-heading mw-heading3">
+            <h3 id="Stage">Stage</h3>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <table class="wikitable sortable" id="credits-table">
+            <thead>
+              <tr>
+                <th scope="col" data-sort="number" class="sortable-header">Year <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th scope="col" data-sort="string" class="sortable-header">Title <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th scope="col" data-sort="string" class="sortable-header">Role <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th scope="col" data-sort="string" class="sortable-header">Company / Venue <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th scope="col" data-sort="string" class="sortable-header">Notes <span class="sort-indicator" aria-hidden="true"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2017</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/Into_the_Woods" target="_blank" rel="noopener noreferrer">Into the Woods</a></i></td>
+                <td>Rapunzel's Prince</td>
+                <td>Cap and Bells (<a href="https://en.wikipedia.org/wiki/Williams_College" target="_blank" rel="noopener noreferrer">Williams College</a>)</td>
+                <td>Dir. Madeline Seidman<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2019</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/Spring_Awakening_(musical)" target="_blank" rel="noopener noreferrer">Spring Awakening</a></i></td>
+                <td>Melchior Gabor</td>
+                <td>Cap and Bells (Williams College)</td>
+                <td>Dir. Mackenzie Grace<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2020</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/A_Little_Night_Music" target="_blank" rel="noopener noreferrer">A Little Night Music</a></i></td>
+                <td>Fredrik Egerman</td>
+                <td>Williams College</td>
+                <td>Dir. Emily Bannigan<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2023</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/The_Love_of_the_Nightingale" target="_blank" rel="noopener noreferrer">The Love of the Nightingale</a></i></td>
+                <td>Second Soldier / Ensemble</td>
+                <td><a href="https://en.wikipedia.org/wiki/East_15_Acting_School" target="_blank" rel="noopener noreferrer">East 15 Acting School</a></td>
+                <td>Dir. Jules Tipton<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2023</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/Macbeth" target="_blank" rel="noopener noreferrer">Macbeth</a></i></td>
+                <td><a href="https://en.wikipedia.org/wiki/Lady_Macbeth" target="_blank" rel="noopener noreferrer">Lady Macbeth</a></td>
+                <td><a href="https://en.wikipedia.org/wiki/Shakespeare%27s_Globe" target="_blank" rel="noopener noreferrer">Globe Higher Ed</a></td>
+                <td>Dir. James Barnes<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2023</td>
+                <td><i>Alice's Adventures in Wonderland</i></td>
+                <td>The King</td>
+                <td>East 15 Acting School</td>
+                <td>Dir. Kay Brattan<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/Semi-Monde" target="_blank" rel="noopener noreferrer">Semi-Monde</a></i></td>
+                <td>Beverley Ford / Luke Bellows</td>
+                <td><a href="https://en.wikipedia.org/wiki/Bridewell_Theatre" target="_blank" rel="noopener noreferrer">Bridewell Theatre</a> (East 15)</td>
+                <td>Dir. Tracy Collier<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td><i>Calling</i></td>
+                <td>Euan</td>
+                <td><a href="https://en.wikipedia.org/wiki/Hoxton_Hall" target="_blank" rel="noopener noreferrer">Hoxton Hall</a> (East 15)</td>
+                <td>Dir. Matthew Lloyd<sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td><i>The Perfect Bite: A Dinner Experience Inspired by Glass Onion</i></td>
+                <td>Alan Cross</td>
+                <td>Secret City</td>
+                <td><a href="https://en.wikipedia.org/wiki/Immersive_theater" target="_blank" rel="noopener noreferrer">Immersive theatre</a><sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td><i>Caged Sisters Musical</i></td>
+                <td>Mr. Liu</td>
+                <td>East Meet's West / <a href="https://en.wikipedia.org/wiki/Camden_Fringe" target="_blank" rel="noopener noreferrer">Camden Fringe</a>, London</td>
+                <td>Musical adaptation of <i><a href="https://en.wikipedia.org/wiki/Dream_of_the_Red_Chamber" target="_blank" rel="noopener noreferrer">Dream of the Red Chamber</a></i><sup class="reference"><a href="#cite_note-tat">[6]</a></sup><sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2026</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/The_Complete_Works_of_William_Shakespeare_(Abridged)" target="_blank" rel="noopener noreferrer">The Complete Works of William Shakespeare (Abridged)</a></i></td>
+                <td>Woogie Jung</td>
+                <td><a href="https://en.wikipedia.org/wiki/Reduced_Shakespeare_Company" target="_blank" rel="noopener noreferrer">Reduced Shakespeare Company</a> / <a href="https://en.wikipedia.org/wiki/The_Theatre,_Chipping_Norton" target="_blank" rel="noopener noreferrer">The Theatre, Chipping Norton</a> &amp; <a href="https://en.wikipedia.org/wiki/Selladoor_Worldwide" target="_blank" rel="noopener noreferrer">Selladoor Worldwide</a></td>
+                <td>UK national tour (including <a href="https://en.wikipedia.org/wiki/Bristol_Old_Vic" target="_blank" rel="noopener noreferrer">Bristol Old Vic</a>, <a href="https://en.wikipedia.org/wiki/Theatre_by_the_Lake" target="_blank" rel="noopener noreferrer">Theatre by the Lake</a>, and <a href="https://en.wikipedia.org/wiki/York_Theatre_Royal" target="_blank" rel="noopener noreferrer">York Theatre Royal</a>)<sup class="reference"><a href="#cite_note-bww">[4]</a></sup><sup class="reference"><a href="#cite_note-guardian">[7]</a></sup><sup class="reference"><a href="#cite_note-hutch">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2026</td>
+                <td><i>Language of Joe and Cho</i></td>
+                <td>Director</td>
+                <td>Theatre Dockers / <a href="https://en.wikipedia.org/wiki/Etcetera_Theatre" target="_blank" rel="noopener noreferrer">Etcetera Theatre</a>, London</td>
+                <td><a href="https://en.wikipedia.org/wiki/Camden_Fringe" target="_blank" rel="noopener noreferrer">Camden Fringe</a> (August 2026); written by Dong-Hyun Lim<sup class="reference"><a href="#cite_note-rhombus">[15]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2026</td>
+                <td><i>Blessed Forgetful</i></td>
+                <td>Dramaturg</td>
+                <td>Peculiar Matter / The Playground Theatre, London</td>
+                <td>Voila! Theatre Festival (13–14 November 2026)<sup class="reference"><a href="#cite_note-voila">[3]</a></sup></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mw-heading mw-heading3">
+            <h3 id="Film_and_voice_credits">Film and voice</h3>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <table class="wikitable">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Title</th>
+                <th scope="col">Role</th>
+                <th scope="col">Medium / Production</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025</td>
+                <td><i><a href="https://en.wikipedia.org/wiki/Artificial_(film)" target="_blank" rel="noopener noreferrer">Artificial</a></i></td>
+                <td>Conference Guest</td>
+                <td>Feature film (<a href="https://en.wikipedia.org/wiki/Amazon_MGM_Studios" target="_blank" rel="noopener noreferrer">Amazon MGM Studios</a>)</td>
+                <td>Dir. <a href="https://en.wikipedia.org/wiki/Luca_Guadagnino" target="_blank" rel="noopener noreferrer">Luca Guadagnino</a><sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td><i>Untitled Character Voice Project</i></td>
+                <td>Voice</td>
+                <td>Voice-over (Live Business)</td>
+                <td><sup class="reference"><a href="#cite_note-spotlight">[14]</a></sup></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 3: Reception -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="Reception">Reception</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <p>
+            Jung's performance in the 2026 tour of <i>The Complete Works of William Shakespeare (Abridged)</i> drew positive notices from national and regional critics. Writing in <i><a href="https://en.wikipedia.org/wiki/The_Guardian" target="_blank" rel="noopener noreferrer">The Guardian</a></i>, critic <a href="https://en.wikipedia.org/wiki/Mark_Lawson" target="_blank" rel="noopener noreferrer">Mark Lawson</a> awarded the Bristol Old Vic staging four stars, commending the cast's "lightning-flash characterisations" and noting that Jung "charms the audience" alongside co-stars Efé Agwele and Tom Pavey.<sup class="reference" id="cite_ref-guardian-2"><a href="#cite_note-guardian">[7]</a></sup> Reviewing the production at Theatre by the Lake for <i>Northern Arts Review</i>, Shannaz gave the show five stars and described Jung as "the gentle peacemaker presenter who we empathise with when things go wrong".<sup class="reference" id="cite_ref-nar-3"><a href="#cite_note-nar">[8]</a></sup>
+          </p>
+
+          <p>
+            <i>Muddy Stilettos</i>, reviewing the tour's opening at The Theatre, Chipping Norton, highlighted Jung's solo comedic vocal moment before the interval, writing that when left alone on stage he "resorts to a pretty impressive pre-interval operatic aria to entertain the (full) house".<sup class="reference" id="cite_ref-muddy-2"><a href="#cite_note-muddy">[9]</a></sup> Reviewing Jung's direction of <i>Language of Joe and Cho</i> at the 2026 Camden Fringe for <i>Rhombus Rota</i>, Max praised the staging's physical storytelling, noting that "Jung's direction allows for movement which Lim effectively utilises to enhance his story."<sup class="reference" id="cite_ref-rhombus-3"><a href="#cite_note-rhombus">[15]</a></sup> Earlier, reviewing <i>Caged Sisters Musical</i> at the 2025 Camden Fringe for <i>Theatre &amp; Tonic</i>, Cathie praised the ensemble's "strong chemistry and camaraderie", noting that the cast brought the characters to life "in a layered and dynamic form".<sup class="reference" id="cite_ref-tat-5"><a href="#cite_note-tat">[6]</a></sup>
+          </p>
+
+          <!-- Section 4: References -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="References">References</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <div class="reflist">
+            <ol class="references">
+              <li id="cite_note-tarquin">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-tarquin-1"><sup><i>a</i></sup></a> <a href="#cite_ref-tarquin-3"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://tarquintalentagency.com/tarquin-talent-management">"Actors Singers Dancers Entertainers – Tarquin Talent Management"</a>. <i>Tarquin Talent Agency</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-hutch">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-hutch-1"><sup><i>a</i></sup></a> <a href="#cite_ref-hutch-2"><sup><i>b</i></sup></a> <a href="#cite_ref-hutch-3"><sup><i>c</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation news">Hutchinson, Charles (9 July 2026). <a rel="noopener noreferrer" target="_blank" class="external" href="https://charleshutchpress.co.uk/review-reduced-shakespeare-company-in-the-complete-works-of-william-shakespeare-abridged-york-theatre-royal-until-saturday/">"REVIEW: Reduced Shakespeare Company in The Complete Works Of William Shakespeare (Abridged), York Theatre Royal, until Saturday"</a>. <i>Charles Hutch Press</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-voila">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-voila-1"><sup><i>a</i></sup></a> <a href="#cite_ref-voila-2"><sup><i>b</i></sup></a> <a href="#cite_ref-voila-3"><sup><i>c</i></sup></a> <a href="#cite_ref-voila-4"><sup><i>d</i></sup></a> <a href="#cite_ref-voila-5"><sup><i>e</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.voilafestival.co.uk/events/blessed-forgetful/">"Blessed Forgetful – Peculiar Matter"</a>. <i>Voila! Theatre Festival</i>. November 2026. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-bww">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-bww-1"><sup><i>a</i></sup></a> <a href="#cite_ref-bww-2"><sup><i>b</i></sup></a> <a href="#cite_ref-bww-3"><sup><i>c</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation news">Cristi, A. A. (20 November 2025). <a rel="noopener noreferrer" target="_blank" class="external" href="https://www.broadwayworld.com/westend/article/Full-Casting-Set-For-THE-COMPLETE-WORKS-OF-WILLIAM-SHAKESPEARE-ABRIDGED-UK-Tour-20251120">"Full Casting Set For THE COMPLETE WORKS OF WILLIAM SHAKESPEARE (ABRIDGED) UK Tour"</a>. <i><a href="https://en.wikipedia.org/wiki/BroadwayWorld" target="_blank" rel="noopener noreferrer">BroadwayWorld</a></i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-cn">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-cn-1"><sup><i>a</i></sup></a> <a href="#cite_ref-cn-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.chippingnortontheatre.com/news/the-complete-works-of-william-shakespeare-abridged">"The Complete Works of William Shakespeare (abridged)"</a>. <i><a href="https://en.wikipedia.org/wiki/The_Theatre,_Chipping_Norton" target="_blank" rel="noopener noreferrer">The Theatre, Chipping Norton</a></i>. 11 September 2026. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-tat">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-tat-1"><sup><i>a</i></sup></a> <a href="#cite_ref-tat-2"><sup><i>b</i></sup></a> <a href="#cite_ref-tat-3"><sup><i>c</i></sup></a> <a href="#cite_ref-tat-4"><sup><i>d</i></sup></a> <a href="#cite_ref-tat-5"><sup><i>e</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web">Cathie (23 August 2025). <a rel="noopener noreferrer" target="_blank" class="external" href="https://theatreandtonic.co.uk/blog/caged-sisters-musical-camden-fringe-review">"Caged Sisters Musical (Camden Fringe) Review"</a>. <i>Theatre &amp; Tonic</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-guardian">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-guardian-1"><sup><i>a</i></sup></a> <a href="#cite_ref-guardian-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation news"><a href="https://en.wikipedia.org/wiki/Mark_Lawson" target="_blank" rel="noopener noreferrer">Lawson, Mark</a> (28 March 2026). <a rel="noopener noreferrer" target="_blank" class="external" href="https://www.theguardian.com/stage/2026/mar/28/the-complete-works-of-william-shakespeare-abridged-review-bristol-old-vic">"The Complete Works of William Shakespeare (Abridged) review – this brevity is the soul of wit"</a>. <i><a href="https://en.wikipedia.org/wiki/The_Guardian" target="_blank" rel="noopener noreferrer">The Guardian</a></i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-nar">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-nar-1"><sup><i>a</i></sup></a> <a href="#cite_ref-nar-2"><sup><i>b</i></sup></a> <a href="#cite_ref-nar-3"><sup><i>c</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web">Shannaz (18 June 2026). <a rel="noopener noreferrer" target="_blank" class="external" href="https://northernartsreview.co.uk/north-west/review-the-complete-works-of-shakespeare-abridged-at-theatre-by-the-lake/">"Review: The Complete Works of Shakespeare (abridged) at Theatre by the Lake"</a>. <i>Northern Arts Review</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-muddy">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-muddy-1"><sup><i>a</i></sup></a> <a href="#cite_ref-muddy-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://bucksoxon.muddystilettos.co.uk/things-to-do/review-complete-works-william-shakespeare-abridged-chipping-norton-theatre/">"Review: The Complete Works of William Shakespeare (abridged)"</a>. <i>Muddy Stilettos</i>. 2026. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-openowledge">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-openowledge-1"><sup><i>a</i></sup></a> <a href="#cite_ref-openowledge-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web">Yu, Jin-Woo; Jung, Young-Wook (2013). "오픈놀리지(Openowledge)를 소개합니다" [Introducing Openowledge] (in Korean). Cited in <a rel="noopener noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/Openowledge">"Openowledge"</a>, <i>Wikipedia</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-newswire">
+                <span class="mw-cite-backlink"><a href="#cite_ref-newswire-1">^</a></span>
+                <span class="reference-text">
+                  <cite class="citation news"><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.newswire.co.kr/newsRead.php?no=705077">"청심국제고 학생들, 학생들의 지식나눔 프로젝트 '오픈놀리지' 정식 오픈"</a> [CheongShim International Academy students officially launch student knowledge-sharing project 'Openowledge'] (in Korean). <i>Newswire</i>. 16 July 2013. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-essex">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-essex-1"><sup><i>a</i></sup></a> <a href="#cite_ref-essex-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.essex.ac.uk/-/media/documents/graduation-2024/essex-graduation-2024---day-one.pdf">"Graduation 2024 – Day One"</a> (PDF). <i><a href="https://en.wikipedia.org/wiki/University_of_Essex" target="_blank" rel="noopener noreferrer">University of Essex</a></i>. 2024. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-williams">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-williams-1"><sup><i>a</i></sup></a> <a href="#cite_ref-williams-2"><sup><i>b</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation news"><a rel="noopener noreferrer" target="_blank" class="external" href="https://williamsrecord.com/457496/news/class-of-2021-prizes-and-fellowships/">"Class of 2021 Prizes and Fellowships"</a>. <i><a href="https://en.wikipedia.org/wiki/The_Williams_Record" target="_blank" rel="noopener noreferrer">The Williams Record</a></i>. 12 June 2021. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-spotlight">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-spotlight-1"><sup><i>a</i></sup></a> <a href="#cite_ref-spotlight-2"><sup><i>b</i></sup></a> <a href="#cite_ref-spotlight-3"><sup><i>c</i></sup></a> <a href="#cite_ref-spotlight-4"><sup><i>d</i></sup></a> <a href="#cite_ref-spotlight-5"><sup><i>e</i></sup></a> <a href="#cite_ref-spotlight-6"><sup><i>f</i></sup></a> <a href="#cite_ref-spotlight-7"><sup><i>g</i></sup></a> <a href="#cite_ref-spotlight-8"><sup><i>h</i></sup></a> <a href="#cite_ref-spotlight-9"><sup><i>i</i></sup></a> <a href="#cite_ref-spotlight-10"><sup><i>j</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web"><a rel="noopener noreferrer" target="_blank" class="external" href="https://app.spotlight.com/7899-8942-9186">"Woogie Jung – Spotlight Profile"</a>. <i>Spotlight</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+              <li id="cite_note-rhombus">
+                <span class="mw-cite-backlink">^ <a href="#cite_ref-rhombus-1"><sup><i>a</i></sup></a> <a href="#cite_ref-rhombus-2"><sup><i>b</i></sup></a> <a href="#cite_ref-rhombus-3"><sup><i>c</i></sup></a></span>
+                <span class="reference-text">
+                  <cite class="citation web">Max (4 August 2026). <a rel="noopener noreferrer" target="_blank" class="external" href="https://rhombusrota.co.uk/2026/08/04/language-of-joe-and-cho-at-etcetera-theatre-camden-fringe-review/">"Language of Joe and Cho at Etcetera Theatre Camden Fringe Review"</a>. <i>Rhombus Rota</i>. Retrieved 22 December 2026.</cite>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Section 5: External links -->
+          <div class="mw-heading mw-heading2">
+            <h2 id="External_links">External links</h2>
+            <span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="#source" class="section-edit-link">edit</a><span class="mw-editsection-bracket">]</span></span>
+          </div>
+
+          <ul class="external-links-list">
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://app.spotlight.com/7899-8942-9186">Woogie Jung</a> on Spotlight</li>
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.instagram.com/woogiejung/">Woogie Jung</a> on <a href="https://en.wikipedia.org/wiki/Instagram" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://medium.com/@woogie.jung">Youngwuk Jung</a> on <a href="https://en.wikipedia.org/wiki/Medium_(website)" target="_blank" rel="noopener noreferrer">Medium</a></li>
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://tarquintalentagency.com/tarquin-talent-management">Woogie Jung</a> at Tarquin Talent Agency</li>
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.chippingnortontheatre.com/news/the-complete-works-of-william-shakespeare-abridged"><i>The Complete Works of William Shakespeare (abridged)</i></a> at The Theatre, Chipping Norton</li>
+            <li><a rel="noopener noreferrer" target="_blank" class="external" href="https://www.voilafestival.co.uk/events/blessed-forgetful/"><i>Blessed Forgetful</i></a> at Voila! Theatre Festival</li>
+          </ul>
+
+          <!-- Categories Box -->
+          <div id="catlinks" class="catlinks" role="navigation" aria-label="Categories">
+            <div class="mw-normal-catlinks">
+              <a href="https://en.wikipedia.org/wiki/Help:Category" target="_blank" rel="noopener noreferrer">Categories</a>:
+              <ul>
+                <li><a href="https://en.wikipedia.org/wiki/Category:Living_people" target="_blank" rel="noopener noreferrer">Living people</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:South_Korean_male_stage_actors" target="_blank" rel="noopener noreferrer">South Korean male stage actors</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:South_Korean_expatriates_in_the_United_Kingdom" target="_blank" rel="noopener noreferrer">South Korean expatriates in the United Kingdom</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:Dramaturges" target="_blank" rel="noopener noreferrer">Dramaturges</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:Actors_from_London" target="_blank" rel="noopener noreferrer">Actors from London</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:Williams_College_alumni" target="_blank" rel="noopener noreferrer">Williams College alumni</a></li>
+                <li><a href="https://en.wikipedia.org/wiki/Category:Alumni_of_East_15_Acting_School" target="_blank" rel="noopener noreferrer">Alumni of East 15 Acting School</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TALK VIEW ==================== -->
+        <div class="mw-body-content" data-panel="talk" hidden>
+          <div class="talk-banner">
+            <p><strong>This is the talk page for discussing improvements to the Woogie Jung article.</strong></p>
+            <p>This is not a forum for general discussion of the article's subject. Put new text under old text. Please sign and date your posts by typing four tildes (<code>~~~~</code>).</p>
+          </div>
+          <div class="talk-project-banner">
+            <p>This article is within the scope of <strong><a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Biography" target="_blank" rel="noopener noreferrer">WikiProject Biography</a></strong> (Arts and Entertainment), <strong><a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Theatre" target="_blank" rel="noopener noreferrer">WikiProject Theatre</a></strong>, and <strong><a href="https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Korea" target="_blank" rel="noopener noreferrer">WikiProject Korea</a></strong>.</p>
+          </div>
+          <div class="mw-heading mw-heading2">
+            <h2>Biographical details and sources</h2>
+          </div>
+          <p>
+            Per <a href="https://en.wikipedia.org/wiki/Wikipedia:Biographies_of_living_persons" target="_blank" rel="noopener noreferrer">WP:BLP</a>, only details verified by published independent press coverage and primary theatrical programme listings are included in this article. Additional reliable sources regarding early training, screen credits, or subsequent stage productions should be cited inline when added. — <span class="talk-sig"><i>Editor</i> 10:33, 22 December 2026 (UTC)</span>
+          </p>
+        </div>
+
+        <!-- ==================== VIEW SOURCE (WIKITEXT) VIEW ==================== -->
+        <div class="mw-body-content" data-panel="source" hidden>
+          <div class="source-notice">
+            You can view the wikitext source of this page below. Click <strong>Read</strong> or <strong>Article</strong> to return to the rendered encyclopedia entry.
+          </div>
+          <textarea id="wikitext-viewer" class="wikitext-box" readonly aria-label="Wikitext source" rows="28">{{Short description|South Korean-born British-based actor and dramaturg}}
+{{Use dmy dates|date=December 2026}}
+{{Infobox person
+| name         = Woogie Jung
+| image        = Woogie Jung.jpg
+| caption      = Jung in a promotional portrait (VRC Studios)
+| birth_name   = Youngwuk Jung ({{lang|ko|정용욱}})
+| other_names  = {{ubl|Young Wuk Jung|YoungWook Jung}}
+| origin       = [[South Korea]]
+| residence    = [[London]], [[United Kingdom]]
+| alma_mater   = {{ubl|[[Williams College]] (BA)|[[East 15 Acting School]], [[University of Essex]] (MFA)}}
+| occupation   = {{hlist|Actor|Theatre maker|[[Dramaturge|Dramaturg]]}}
+| languages    = English, Korean, Japanese, Chinese&lt;ref name="tarquin" /&gt;
+| agent        = Advocate Agency&lt;ref name="spotlight" /&gt;
+| notable_works = ''[[The Complete Works of William Shakespeare (Abridged)]]'' (2026 UK tour)
+}}
+
+'''Woogie Jung''' (born '''Youngwuk Jung'''; {{langx|ko|정용욱}}) is a [[South Korea|South Korean]]-born, [[London]]-based actor, theatre maker, and [[dramaturge|dramaturg]].&lt;ref name="hutch" /&gt;&lt;ref name="voila" /&gt; Working primarily in British stage and fringe theatre, he is best known for starring in the [[Reduced Shakespeare Company]]'s 2026 national UK tour of ''[[The Complete Works of William Shakespeare (Abridged)]]'', co-produced by [[The Theatre, Chipping Norton]] and [[Selladoor Worldwide]].&lt;ref name="bww" /&gt;&lt;ref name="cn" /&gt;
+
+== Early life and education ==
+Jung attended [[CheongShim International Academy|CheongShim International Middle School and High School]] in [[Gapyeong County]], South Korea. During high school, he was a member and later head of the school's musical theatre club, performing in student stage productions and musical galas. In 2013, he participated in [[Openowledge]], a student-run non-profit online knowledge-sharing platform launched by CheongShim students, co-authoring its introductory overview with founder Jin-Woo Yu.&lt;ref name="openowledge" /&gt;&lt;ref name="newswire" /&gt;
+
+Jung went on to attend [[Williams College]] in [[Williamstown, Massachusetts]], where he participated in student theatre at the '62 Center for Theatre and Dance. During his undergraduate studies, he completed his [[Conscription in South Korea|mandatory South Korean military service]] as a public service worker ({{lang|ko|공익근무요원}}) before returning to graduate with the Class of 2021, receiving the Louise J. Ober Theatre Award in Creativity.&lt;ref name="williams" /&gt; He subsequently trained at [[East 15 Acting School]], [[University of Essex]], graduating in 2024 with an [[Master of Fine Arts|MFA]] in Acting (International).&lt;ref name="essex" /&gt;
+
+== Career ==
+=== Stage acting ===
+In August 2025, Jung appeared as part of the eight-member acting ensemble in ''Caged Sisters Musical'' at the [[Camden Fringe]] in London.&lt;ref name="tat" /&gt; ...
+
+=== Dramaturgy ===
+In November 2026, he served as dramaturg on ''Blessed Forgetful'', a 60-minute multilingual [[devised theatre|devised]] [[physical theatre]] piece created by Peculiar Matter and staged at The Playground Theatre for the Voila! Theatre Festival.&lt;ref name="voila" /&gt;
+
+== Stage credits ==
+{| class="wikitable sortable"
+! Year !! Title !! Role !! Company / Venue !! Notes
+|-
+| 2025 || ''Caged Sisters Musical'' || Ensemble || East Meet's West / [[Camden Fringe]], London || Musical adaptation of ''[[Dream of the Red Chamber]]''
+|-
+| 2026 || ''[[The Complete Works of William Shakespeare (Abridged)]]'' || Woogie (various roles) || [[Reduced Shakespeare Company]] / [[The Theatre, Chipping Norton]] &amp; [[Selladoor Worldwide]] || UK national tour
+|-
+| 2026 || ''Blessed Forgetful'' || Dramaturg || Peculiar Matter / The Playground Theatre, London || Voila! Theatre Festival
+|}
+
+== Reception ==
+Writing in ''[[The Guardian]]'', critic [[Mark Lawson]] awarded the Bristol Old Vic staging four stars, commending the cast's "lightning-flash characterisations" and noting that Jung "charms the audience".&lt;ref name="guardian" /&gt;
+
+== References ==
+{{Reflist}}
+
+[[Category:Living people]]
+[[Category:South Korean male stage actors]]
+[[Category:South Korean expatriates in the United Kingdom]]
+[[Category:Dramaturges]]
+[[Category:Actors from London]]</textarea>
+        </div>
+
+        <!-- ==================== VIEW HISTORY VIEW ==================== -->
+        <div class="mw-body-content" data-panel="history" hidden>
+          <p class="history-intro">Revision history of <strong>Woogie Jung</strong></p>
+          <ul class="mw-history-list">
+            <li>
+              <span class="hist-date">10:33, 22 December 2026</span>
+              <span class="hist-user">WikiTheatreEditor</span>
+              <span class="hist-bytes">(9,420 bytes)</span>
+              <span class="hist-diff positive">(+1,180)</span>
+              <span class="hist-summary"><i>(/* Reception */ Added reviews from The Guardian, Northern Arts Review, Muddy Stilettos, and Theatre &amp; Tonic)</i></span>
+            </li>
+            <li>
+              <span class="hist-date">10:21, 22 December 2026</span>
+              <span class="hist-user">WikiTheatreEditor</span>
+              <span class="hist-bytes">(8,240 bytes)</span>
+              <span class="hist-diff positive">(+1,650)</span>
+              <span class="hist-summary"><i>(/* Dramaturgy */ Added Voila! Theatre Festival credit for Blessed Forgetful with Peculiar Matter)</i></span>
+            </li>
+            <li>
+              <span class="hist-date">10:08, 22 December 2026</span>
+              <span class="hist-user">WikiTheatreEditor</span>
+              <span class="hist-bytes">(6,590 bytes)</span>
+              <span class="hist-diff positive">(+2,890)</span>
+              <span class="hist-summary"><i>(/* Stage acting */ Expanded 2026 Reduced Shakespeare Company UK tour details and sortable stage credits table)</i></span>
+            </li>
+            <li>
+              <span class="hist-date">09:52, 22 December 2026</span>
+              <span class="hist-user">WikiTheatreEditor</span>
+              <span class="hist-bytes">(3,700 bytes)</span>
+              <span class="hist-diff positive">(+3,700)</span>
+              <span class="hist-summary"><i>(Created biography article for South Korean-born London-based actor Woogie Jung with infobox and verified citations)</i></span>
+            </li>
+          </ul>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Appearance Panel (Vector 2022) -->
+      <aside class="vector-column-end" id="appearance-sidebar" aria-label="Appearance">
+        <div class="vector-appearance">
+          <div class="vector-pinnable-header">
+            <h2 class="vector-pinnable-header-label">Appearance</h2>
+            <button type="button" class="vector-pinnable-btn" id="appearance-hide-btn">hide</button>
+          </div>
+
+          <fieldset class="appearance-group">
+            <legend>Text</legend>
+            <label><input type="radio" name="text-size" value="small" /> Small</label>
+            <label><input type="radio" name="text-size" value="standard" checked /> Standard</label>
+            <label><input type="radio" name="text-size" value="large" /> Large</label>
+          </fieldset>
+
+          <fieldset class="appearance-group">
+            <legend>Width</legend>
+            <label><input type="radio" name="page-width" value="standard" checked /> Standard</label>
+            <label><input type="radio" name="page-width" value="wide" /> Wide</label>
+          </fieldset>
+
+          <fieldset class="appearance-group">
+            <legend>Color <span class="beta-tag">(beta)</span></legend>
+            <label><input type="radio" name="color-theme" value="auto" /> Automatic</label>
+            <label><input type="radio" name="color-theme" value="light" checked /> Light</label>
+            <label><input type="radio" name="color-theme" value="dark" /> Dark</label>
+          </fieldset>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Wikipedia Footer -->
+  <footer id="footer" class="mw-footer" role="contentinfo">
+    <div class="mw-footer-inner">
+      <ul class="footer-info">
+        <li>This page was last edited on 22 December 2026, at 11:56 <span class="anonymous-show">(UTC)</span>.</li>
+        <li>Wukipedia is an independent personal portfolio for Woogie Jung and is not affiliated with Wikipedia or the Wikimedia Foundation. External links to Wikipedia articles and third-party publications open on their respective sites.</li>
+      </ul>
+      <ul class="footer-places">
+        <li><a href="#top">Back to top</a></li>
+        <li><a href="https://app.spotlight.com/7899-8942-9186" target="_blank" rel="noopener noreferrer">Spotlight</a></li>
+        <li><a href="https://www.instagram.com/woogiejung/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://medium.com/@woogie.jung" target="_blank" rel="noopener noreferrer">Medium</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Reference Preview Tooltip (appears on citation hover) -->
+  <div id="ref-tooltip" class="ref-tooltip" role="tooltip" hidden>
+    <div class="ref-tooltip-header">Reference</div>
+    <div class="ref-tooltip-body" id="ref-tooltip-body"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
