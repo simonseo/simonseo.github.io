@@ -19,3 +19,7 @@ pages:
   - name: "Gertrude the Llama — Crochet Pattern"
     url: "/lab/bismarck/gertrude_the_llama_pattern.html"
     description: "Amigurumi crochet pattern"
+
+  - name: "Woogie Jung — Wukipedia"
+    url: "/lab/woogie-jung/"
+    description: "Wikipedia-style actor portfolio for Woogie Jung"
