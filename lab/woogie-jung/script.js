@@ -314,7 +314,6 @@
     { title: "Directing and dramaturgy", sub: "Section in Woogie Jung", href: "#Directing_and_dramaturgy", local: true },
     { title: "Credits", sub: "Stage, film, and voice tables in Woogie Jung", href: "#Credits", local: true },
     { title: "Reception", sub: "Reviews in Woogie Jung", href: "#Reception", local: true },
-    { title: "Openowledge", sub: "Wikipedia article", href: "https://en.wikipedia.org/wiki/Openowledge", local: false },
     { title: "CheongShim International Academy", sub: "Wikipedia article", href: "https://en.wikipedia.org/wiki/CheongShim_International_Academy", local: false },
     { title: "Williams College", sub: "Wikipedia article", href: "https://en.wikipedia.org/wiki/Williams_College", local: false },
     { title: "East 15 Acting School", sub: "Wikipedia article", href: "https://en.wikipedia.org/wiki/East_15_Acting_School", local: false },
