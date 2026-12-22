@@ -980,12 +980,13 @@ html[data-theme="dark"] .hist-diff.positive {
 }
 
 /* ==========================================================================
-   Responsive Design
+   Responsive Design (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 1120px) {
   .mw-page-container-inner {
     grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 1.5rem;
   }
   .vector-column-end {
     display: none;
@@ -993,29 +994,208 @@ html[data-theme="dark"] .hist-diff.positive {
 }
 
 @media (max-width: 860px) {
-  .vector-header {
-    padding: 0.5rem 1rem;
-    flex-wrap: wrap;
+  body {
+    overflow-x: clip;
   }
+
+  .vector-header {
+    padding: 0.6rem 0.9rem;
+    flex-wrap: wrap;
+    row-gap: 0.55rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .vector-header-start {
+    flex: 1 1 auto;
+  }
+
+  .vector-header-end {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .vector-search-box {
+    max-width: none;
+    width: 100%;
+  }
+
+  #search-input {
+    height: 38px;
+    font-size: 1rem; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  .search-submit-btn {
+    height: 38px;
+    padding: 0 0.9rem;
+  }
+
   .vector-user-links {
     display: none;
   }
-  .mw-page-container {
-    padding: 0.5rem 1rem 1.5rem;
+
+  .vector-dropdown-menu {
+    left: 0.9rem;
+    right: 0.9rem;
+    width: auto;
+    max-width: 280px;
   }
+
+  .mw-page-container {
+    padding: 0.5rem 0.9rem 1.75rem;
+  }
+
   .mw-page-container-inner {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+
+  /* Show TOC button on mobile and turn sidebar into a clean collapsible card */
+  .toc-restore-btn {
+    display: inline-flex !important;
+  }
+
   .vector-column-start {
     display: none;
+    position: static;
+    max-height: none;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.85rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
   }
+
+  .vector-column-start.mobile-open {
+    display: block;
+  }
+
+  .vector-toc-link {
+    padding: 0.4rem 0;
+    font-size: 0.92rem;
+  }
+
+  .mw-body-header {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .firstHeading {
+    font-size: 1.55rem;
+  }
+
+  .vector-lang-btn {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  .vector-page-toolbar {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    gap: 1rem;
+  }
+  .vector-page-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vector-tab {
+    padding: 0.7rem 0.1rem 0.55rem;
+    min-height: 40px;
+    font-size: 0.84rem;
+  }
+
+  .mw-body-content {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
   .infobox {
     float: none;
     width: 100%;
-    margin: 0.5em 0 1em 0;
+    margin: 0.65em 0 1.15em 0;
+    padding: 0.45em 0.6em;
+    font-size: 0.875rem;
   }
+
+  .infobox-image img {
+    max-width: 200px;
+  }
+
+  .infobox-label {
+    white-space: normal;
+    width: 34%;
+  }
+
+  /* Prevent 5-column credits tables from blowing out viewport width */
+  .wikitable {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    font-size: 0.84rem;
+  }
+
+  .wikitable th,
+  .wikitable td {
+    padding: 0.42em 0.5em;
+  }
+
   .references {
     column-count: 1;
+    padding-left: 1.65em;
+  }
+
+  .references li,
+  .external-links-list li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .catlinks {
+    line-height: 1.8;
+  }
+
+  .mw-footer {
+    padding: 1.25rem 0.9rem 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .mw-logo-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mw-logo-wordmark {
+    font-size: 1.05rem;
+  }
+
+  .mw-logo-tagline {
+    font-size: 0.68rem;
+  }
+
+  .firstHeading {
+    font-size: 1.4rem;
+  }
+
+  .vector-lang-btn span {
+    display: none;
+  }
+
+  .mw-heading2 h2 {
+    font-size: 1.32em;
+  }
+
+  .mw-heading3 h3 {
+    font-size: 1.08em;
+  }
+
+  .ref-tooltip {
+    left: 10px !important;
+    right: 10px;
+    bottom: 10px;
+    top: auto !important;
+    max-width: none;
   }
 }
 

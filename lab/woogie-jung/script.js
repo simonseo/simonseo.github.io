@@ -53,15 +53,32 @@
   const appearanceRestoreBtn = document.getElementById("appearance-restore-btn");
 
   tocHideBtn?.addEventListener("click", () => {
+    if (window.innerWidth <= 860) {
+      tocSidebar.classList.remove("mobile-open");
+      return;
+    }
     tocSidebar.hidden = true;
     tocRestoreBtn.hidden = false;
     grid.classList.add("toc-hidden");
   });
 
   tocRestoreBtn?.addEventListener("click", () => {
+    if (window.innerWidth <= 860) {
+      tocSidebar.hidden = false;
+      tocSidebar.classList.toggle("mobile-open");
+      return;
+    }
     tocSidebar.hidden = false;
     tocRestoreBtn.hidden = true;
     grid.classList.remove("toc-hidden");
+  });
+
+  document.querySelectorAll(".vector-toc-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth <= 860) {
+        tocSidebar.classList.remove("mobile-open");
+      }
+    });
   });
 
   appearanceHideBtn?.addEventListener("click", () => {
