@@ -409,4 +409,137 @@
     );
     suggestionsBox.hidden = true;
   });
+
+  /* ------------------------------------------------------------------------
+     9. Wikipedia Page Previews (live REST summary + thumbnail on hover)
+     ------------------------------------------------------------------------ */
+  const wikiPreview = document.getElementById("wiki-preview");
+  const supportsHover = window.matchMedia("(hover: hover)").matches;
+
+  if (wikiPreview && supportsHover) {
+    const summaryCache = new Map();
+    const ignoredNamespaces = /^(Category|Help|Wikipedia|Portal|Special|File|Talk):/i;
+    let openTimer = null;
+    let closeTimer = null;
+    let activeLink = null;
+
+    function getWikiTitle(href) {
+      try {
+        const u = new URL(href);
+        if (u.hostname !== "en.wikipedia.org" || !u.pathname.startsWith("/wiki/")) {
+          return null;
+        }
+        const raw = decodeURIComponent(u.pathname.slice("/wiki/".length));
+        if (!raw || ignoredNamespaces.test(raw)) return null;
+        return raw;
+      } catch {
+        return null;
+      }
+    }
+
+    async function fetchSummary(title) {
+      if (summaryCache.has(title)) return summaryCache.get(title);
+      const promise = fetch(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
+      )
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+      summaryCache.set(title, promise);
+      return promise;
+    }
+
+    function positionPreview(anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
+      const cardRect = wikiPreview.getBoundingClientRect();
+      const gap = 10;
+
+      let top = rect.top - cardRect.height - gap;
+      if (top < 12) top = rect.bottom + gap;
+      if (top + cardRect.height > window.innerHeight - 12) {
+        top = Math.max(12, window.innerHeight - cardRect.height - 12);
+      }
+
+      let left = rect.left + rect.width / 2 - cardRect.width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - cardRect.width - 12));
+
+      wikiPreview.style.top = `${top}px`;
+      wikiPreview.style.left = `${left}px`;
+    }
+
+    function renderPreview(data, anchorEl) {
+      if (!data || !data.extract) return;
+
+      wikiPreview.innerHTML = "";
+      const hasThumb = Boolean(data.thumbnail && data.thumbnail.source);
+      wikiPreview.classList.toggle("has-thumb", hasThumb);
+
+      const textCol = document.createElement("div");
+      textCol.className = "wiki-preview-text";
+
+      const p = document.createElement("p");
+      p.className = "wiki-preview-extract";
+      p.textContent = data.extract;
+      textCol.appendChild(p);
+
+      const meta = document.createElement("div");
+      meta.className = "wiki-preview-meta";
+      meta.textContent = "Wikipedia";
+      textCol.appendChild(meta);
+
+      wikiPreview.appendChild(textCol);
+
+      if (hasThumb) {
+        const thumbCol = document.createElement("div");
+        thumbCol.className = "wiki-preview-thumb";
+        const img = document.createElement("img");
+        img.src = data.thumbnail.source;
+        img.alt = data.title || "";
+        thumbCol.appendChild(img);
+        wikiPreview.appendChild(thumbCol);
+      }
+
+      wikiPreview.hidden = false;
+      positionPreview(anchorEl);
+    }
+
+    function scheduleClose() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        wikiPreview.hidden = true;
+        activeLink = null;
+      }, 180);
+    }
+
+    document
+      .querySelectorAll('#bodyContent a[href^="https://en.wikipedia.org/wiki/"]')
+      .forEach((link) => {
+        const title = getWikiTitle(link.href);
+        if (!title) return;
+
+        link.addEventListener("mouseenter", () => {
+          clearTimeout(closeTimer);
+          clearTimeout(openTimer);
+          activeLink = link;
+          openTimer = setTimeout(async () => {
+            const data = await fetchSummary(title);
+            if (activeLink === link && data) {
+              renderPreview(data, link);
+            }
+          }, 280);
+        });
+
+        link.addEventListener("mouseleave", scheduleClose);
+      });
+
+    wikiPreview.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+    wikiPreview.addEventListener("mouseleave", scheduleClose);
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!wikiPreview.hidden) wikiPreview.hidden = true;
+      },
+      { passive: true }
+    );
+  }
 })();
